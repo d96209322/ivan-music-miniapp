@@ -4,6 +4,7 @@ export default function handler(req, res) {
 
   if (req.method !== 'GET') {
     return res.status(405).json({
+      ok: false,
       error: 'METHOD_NOT_ALLOWED'
     });
   }
@@ -14,9 +15,16 @@ export default function handler(req, res) {
     process.env.SUPABASE_PUBLISHABLE_KEY ||
     '';
 
+  if (!supabaseUrl || !supabaseKey) {
+    return res.status(503).json({
+      ok: false,
+      error: 'SUPABASE_NOT_CONFIGURED'
+    });
+  }
+
   return res.status(200).json({
+    ok: true,
     supabaseUrl,
     supabaseKey
   });
 }
-
